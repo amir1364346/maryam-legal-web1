@@ -1,1 +1,96 @@
-
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>Maryam Legal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f3f5f9;color:#17233c}
+header{background:#101b35;color:white;padding:20px 25px;border-bottom:4px solid #c5a45b}
+header h1{margin:0;color:#e0c27b;font-size:23px}
+header p{margin:8px 0 0;color:#dce1ea;font-size:13px}
+.layout{display:flex;min-height:calc(100vh - 85px)}
+aside{width:230px;background:#172541;color:white;padding:20px 12px}
+aside h3{color:#d8b96d;padding:0 12px}
+nav button{display:block;width:100%;text-align:right;padding:14px;border:0;border-radius:8px;background:transparent;color:#e5e9f1;font-family:inherit;margin:5px 0;cursor:pointer}
+nav button:hover,nav button.active{background:#c5a45b;color:#101b35}
+main{flex:1;padding:25px;min-width:0}
+.welcome{background:white;padding:23px;border-radius:12px;margin-bottom:22px}
+.welcome h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card{background:white;padding:22px;border-radius:12px;border-right:4px solid #c5a45b;box-shadow:0 3px 12px #1725410c}
+.card h3{color:#172541;margin-top:0}
+.card p{color:#758096;font-size:13px;line-height:2}
+.card button{background:#172541;color:white;border:0;padding:9px 14px;border-radius:7px;cursor:pointer}
+footer{text-align:center;padding:20px;color:#8991a1;font-size:12px}
+@media(max-width:650px){
+.layout{display:block}
+aside{width:100%;padding:10px}
+nav{display:flex;overflow-x:auto}
+nav button{min-width:110px;text-align:center;font-size:12px}
+main{padding:15px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Maryam Legal</h1>
+<p>سامانه هوشمند مدیریت دفتر حقوقی</p>
+</header>
+<div class="layout">
+<aside>
+<h3>منوی اصلی</h3>
+<nav>
+<button class="active" onclick="showPage('dashboard',this)">داشبورد</button>
+<button onclick="showPage('cases',this)">پرونده‌ها</button>
+<button onclick="showPage('clients',this)">موکلان</button>
+<button onclick="showPage('calendar',this)">تقویم جلسات</button>
+<button onclick="showPage('documents',this)">اسناد</button>
+<button onclick="showPage('finance',this)">امور مالی</button>
+<button onclick="showPage('tasks',this)">وظایف</button>
+<button onclick="showPage('ai',this)">دستیار هوش مصنوعی</button>
+</nav>
+</aside>
+<main id="content">
+<section class="welcome">
+<h2>خوش آمدید</h2>
+<p>به سامانه مدیریت دفتر حقوقی مریم خوش آمدید.</p>
+<p>مدیریت یکپارچه پرونده‌ها، موکلان، جلسات، اسناد و امور مالی.</p>
+</section>
+<div class="grid">
+<div class="card"><h3>پرونده‌ها</h3><p>مدیریت و پیگیری پرونده‌های حقوقی</p><button onclick="showPage('cases')">ورود</button></div>
+<div class="card"><h3>موکلان</h3><p>ثبت و مدیریت اطلاعات موکلان</p><button onclick="showPage('clients')">ورود</button></div>
+<div class="card"><h3>تقویم جلسات</h3><p>برنامه‌ریزی جلسات و موعدهای قانونی</p><button onclick="showPage('calendar')">ورود</button></div>
+<div class="card"><h3>اسناد</h3><p>بایگانی مدارک و مستندات</p><button onclick="showPage('documents')">ورود</button></div>
+<div class="card"><h3>امور مالی</h3><p>مدیریت دریافتی‌ها و هزینه‌ها</p><button onclick="showPage('finance')">ورود</button></div>
+<div class="card"><h3>دستیار هوش مصنوعی</h3><p>ابزار هوشمند پشتیبان امور حقوقی</p><button onclick="showPage('ai')">ورود</button></div>
+</div>
+</main>
+</div>
+<footer>Maryam Legal © 2026</footer>
+<script>
+const pages={
+dashboard:['داشبورد','به سامانه مدیریت دفتر حقوقی مریم خوش آمدید.'],
+cases:['پرونده‌ها','در این بخش مدیریت پرونده‌های حقوقی انجام خواهد شد.'],
+clients:['موکلان','در این بخش اطلاعات موکلان ثبت و مدیریت خواهد شد.'],
+calendar:['تقویم جلسات','در این بخش جلسات و موعدهای قانونی مدیریت خواهند شد.'],
+documents:['اسناد','در این بخش اسناد و مدارک پرونده‌ها نگهداری خواهند شد.'],
+finance:['امور مالی','در این بخش دریافتی‌ها و هزینه‌ها مدیریت خواهند شد.'],
+tasks:['وظایف','در این بخش وظایف و پیگیری‌های دفتر ثبت خواهند شد.'],
+ai:['دستیار هوش مصنوعی','این بخش در مرحله بعد به سرویس هوش مصنوعی متصل خواهد شد.']
+};
+function showPage(key,btn){
+const p=pages[key];
+if(!p)return;
+document.getElementById('content').innerHTML=
+'<section class="welcome"><h2>'+p[0]+'</h2><p>'+p[1]+'</p><p>این بخش در مراحل بعد تکمیل خواهد شد.</p></section>';
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+</script>
+</body>
+</html>
+```
